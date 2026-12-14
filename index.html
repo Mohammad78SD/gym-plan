@@ -2,206 +2,563 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>برنامه ماه دوم محمد</title>
+<title>ماه سوم | برنامه تمرین محمد</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f6f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1214" media="(prefers-color-scheme: dark)">
-<meta name="description" content="برنامه ماه دوم محمد: نسخه‌ی اصلاح‌شده‌ی برنامه‌ی مهدی">
+<meta name="theme-color" content="#10292d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ماه ۲">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2340d9c0%22/%3E%3Crect x=%2218%22 y=%2244%22 width=%2264%22 height=%2212%22 rx=%224%22 fill=%22%230e1214%22/%3E%3Crect x=%2214%22 y=%2230%22 width=%2214%22 height=%2240%22 rx=%224%22 fill=%22%230e1214%22/%3E%3Crect x=%2272%22 y=%2230%22 width=%2214%22 height=%2240%22 rx=%224%22 fill=%22%230e1214%22/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="تمرین">
+<link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/vazirmatn/v16/Dxxo8j6PP2D_kU2muijlGMWWIGroe7ll.woff2">
 <style>
-:root{--bg:#f4f6f7;--card:#fff;--ink:#12171b;--muted:#566069;--line:#dde2e6;--accent:#0b7a6f;--accent-ink:#fff;--accent-soft:#e0f3f0}
-@media (prefers-color-scheme: dark){:root{--bg:#0e1214;--card:#171c20;--ink:#eef2f4;--muted:#9ba7b0;--line:#2a3238;--accent:#3fd6c4;--accent-ink:#04201c;--accent-soft:#123029}}
+@font-face{
+  font-family:Vazirmatn;font-weight:400 800;font-display:swap;
+  src:url(https://fonts.gstatic.com/s/vazirmatn/v16/Dxxo8j6PP2D_kU2muijlGMWWIGroe7ll.woff2) format('woff2');
+}
+:root{
+  color-scheme:light dark;
+  --bg:#eef3f3;--sheet:#fff;--ink:#122c30;--muted:#51696e;--line:#dce6e6;
+  --edge:#9caeb1;--green:#006e62;--on:#fff;--tint:#e1f6ef;--field:#f4f7f7;
+  --night:#10292d;--mint:#54e2c6;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0d191b;--sheet:#172629;--ink:#f3f8f8;--muted:#aec4c5;--line:#304548;
+    --edge:#69878a;--green:var(--mint);--on:#10292d;--tint:#163c39;--field:#1f3134;
+  }
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',system-ui,-apple-system,Tahoma,sans-serif;font-size:16px;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
-button,input{font:inherit;color:inherit}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 0 8px;border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-h1{margin:0;font-size:15px;font-weight:600;color:var(--muted)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
-.seg button{min-height:44px;padding:4px 8px;border:0;border-radius:9px;background:transparent;font-weight:800;font-size:16px;cursor:pointer}
-.seg button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.seg small{display:block;font-weight:400;font-size:11px;line-height:1.2;opacity:.85}
-.wk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
-.wk .seg{grid-template-columns:repeat(4,40px);padding:3px;border-radius:10px}
-.wk .seg button{min-height:36px;padding:0 8px;font-size:15px;border-radius:7px}
-.warm{margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
-ol{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-li{display:grid;grid-template-columns:18px 1fr auto;column-gap:10px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line)}
-li:first-child{border-top:0}
-.n{color:var(--muted);font-size:13px}
-.ex{min-width:0}
-.ex b{font-weight:600}
-.ex span{display:block;font-size:12.5px;color:var(--muted)}
-.ex .m{color:var(--accent)}
-.sr{font-weight:800;font-size:15px;direction:ltr;white-space:nowrap}
-li.swap .ex b::after{content:" ★";color:var(--accent)}
-.log{grid-column:2/-1;display:flex;align-items:center;gap:6px;margin-top:6px}
-.log input{width:64px;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);text-align:center;font-size:16px}
-.log input:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.hint{flex:1;min-width:0;font-size:12.5px;line-height:1.35;color:var(--muted)}
-.hint b{color:var(--accent);font-weight:600}
-details{margin:12px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
-summary{font-weight:600;cursor:pointer;min-height:28px}
-details ul{margin:6px 0 0;padding-inline-start:18px}
-details li{display:list-item;border:0;padding:2px 0}
+html{-webkit-text-size-adjust:100%;scroll-padding:76px 0 100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Vazirmatn,system-ui,Tahoma,sans-serif}
+button,select,input{font:inherit;color:inherit;min-width:0}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0;min-height:44px;font-weight:600}
+button:active{opacity:.72}
+:focus-visible{outline:3px solid #228fee;outline-offset:2px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3,button{line-height:1.45}
+h1{font-size:20px;font-weight:800}
+h2{font-size:18px}
+h3{font-size:17px}
+a{color:var(--green)}
+svg{width:21px;height:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(100% - 28px,680px);margin-inline:auto}
+.row,.line{display:flex;align-items:center;gap:8px}
+.row{justify-content:space-between}
+header{background:var(--night);color:white;padding:calc(env(safe-area-inset-top) + 10px) 0 14px}
+.brand{gap:10px}
+.brand img{border-radius:9px}
+.week{position:relative;margin-inline-start:2px;border-inline-start:1px solid #456063;padding-inline-start:6px;display:flex}
+.week select{background:transparent;appearance:none;border:0;padding:0 6px 0 23px;font:inherit;font-weight:600;height:44px}
+.week option{color:var(--ink);background:var(--sheet)}
+.week svg{position:absolute;left:2px;top:13px;width:17px;height:17px;pointer-events:none;color:var(--mint)}
+#history{gap:6px;color:#d4edea;font-size:15px;padding-inline:5px}
+#days{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px}
+#days button{background:#203e42;color:#c5dada;border-radius:12px;padding:8px 0;font-size:13px}
+#days b{display:block;color:white;font:700 19px/1.3 system-ui}
+#days [aria-pressed=true],#days [aria-pressed=true] b{color:#0a322d;background:var(--mint)}
+#meter{position:sticky;top:0;background:var(--bg);z-index:2;padding:11px 0 12px}
+#status{font-size:14px;font-weight:600}
+#status b{color:var(--green)}
+#track{display:flex;gap:4px;margin-top:7px}
+#track i{height:6px;border-radius:3px;background:var(--line);flex:1}
+#track i::before{content:"";display:block;width:var(--progress);height:100%;background:var(--green);border-radius:inherit}
+main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#warning{background:#ffe5ac;color:#442600;padding:10px;font-size:14px}
+.sheet{background:var(--sheet);border-radius:18px;border:1px solid var(--line)}
+.sheet>*+*{border-top:1px solid var(--line)}
+.check{display:flex;align-items:center;gap:10px;text-align:right;font-weight:700}
+.box{width:25px;height:25px;border:1.6px solid var(--edge);border-radius:8px;display:grid;place-items:center;flex-shrink:0}
+.box svg{visibility:hidden;width:18px;height:18px;stroke-width:2.8}
+.check[aria-pressed=true] .box,.set[aria-pressed=true]{background:var(--green);color:var(--on);border-color:var(--green)}
+.check[aria-pressed=true] .box svg{visibility:visible}
+.check[aria-pressed=true]{color:var(--green)}
+.extra{padding:5px 14px;font-size:15px}
+.extra .check{flex:1}
+.extra small{font-weight:500;color:var(--muted);font-size:13px}
+summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary svg{margin-inline-start:auto}
+details[open] summary svg{transform:rotate(180deg)}
+.extra details{flex-shrink:0}
+.extra details summary{color:var(--muted);font-size:14px;justify-content:flex-end}
+.extra details summary svg{margin-inline-start:0}
+#warmup{padding:6px 14px 12px}
+#effort{color:var(--muted);font-size:14px;margin:12px 3px 8px;display:flex;align-items:center;gap:6px}
+#effort svg{width:18px;height:18px;color:var(--green)}
+article{padding:6px 14px 15px}
+article.done{background:var(--tint)}
+article:first-child{border-radius:17px 17px 0 0}
+article:last-child{border-radius:0 0 17px 17px}
+article .check{font-size:17px}
+.target{font-size:17px;font-weight:800;direction:ltr;white-space:nowrap;letter-spacing:.3px}
+.sub{font-size:13px;color:var(--muted);min-height:21px;margin-bottom:10px;gap:4px}
+.sub .line{gap:4px}
+.sub svg{width:16px;height:16px}
+.sub small{font-size:inherit;color:var(--green)}
+.sets,.log{display:flex;gap:6px}
+.sets{flex-shrink:0}
+.log{min-width:0}
+.set{background:var(--field);border:1px solid var(--line);width:clamp(44px,12vw,56px);border-radius:12px;font-size:18px;font-weight:700;display:grid;place-items:center}
+.set svg{stroke-width:2.6}
+.log label{display:grid;justify-items:center;position:relative;width:clamp(55px,16vw,76px);min-width:0}
+.log span{position:absolute;top:-7px;line-height:17px;font-size:12px;color:var(--muted);background:var(--sheet);padding-inline:4px;pointer-events:none}
+.done .log span{background:var(--tint)}
+input{padding:8px 2px 0;width:100%;height:44px;text-align:center;direction:ltr;border:1px solid var(--edge);border-radius:10px;background:transparent;font-size:17px;line-height:1.4;font-weight:600}
+input::placeholder{color:var(--muted);font-weight:400}
+input:focus{border-color:var(--green)}
+#cardio{margin-top:12px}
+#finish{margin:14px 0 18px;font-weight:600;font-size:14px}
+.action{background:var(--green);color:var(--on);padding:4px 18px;border-radius:12px;font-size:15px}
+.action:disabled{background:var(--line);color:var(--muted);cursor:default}
+.guide{padding:4px 14px}
+.guide details{padding:4px 0}
+.guide ul,#warmup{font-size:14px;line-height:1.95;color:var(--muted)}
+.guide ul{padding:0 18px 10px 0}
+footer{color:var(--muted);text-align:center;font-size:13px;margin:18px auto 0}
+footer a{display:inline-block;padding:12px}
+dialog{background:var(--sheet);color:var(--ink);border:0;border-radius:20px;width:min(460px,94%);max-height:88dvh;padding:0 18px 16px;overscroll-behavior:contain}
+dialog::backdrop{background:#05181bb0}
+body:has(dialog[open]){overflow:hidden}
+dialog form{background:var(--sheet);position:sticky;top:0;padding:8px 0}
+dialog form button{display:grid;place-items:center;width:44px;background:var(--field);border-radius:50%}
+#sessions h3{color:var(--green);margin-top:8px;font-size:15px}
+#sessions button{width:100%;font-size:14px;border-bottom:1px solid var(--line);padding-block:7px}
+#sessions small{font-size:13px;color:var(--muted)}
+#sessions .complete{color:var(--green)}
+#rest{position:fixed;z-index:3;inset:auto 0 0;background:var(--night);color:white;padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0001}
+#rest b{color:var(--mint);font-size:22px;direction:ltr}
+#rest button{background:#25464b;padding-inline:14px;border-radius:10px;font-size:14px}
+#rest button:last-child{background:var(--mint);color:var(--night)}
+@media(max-width:370px){
+  .wrap{width:calc(100% - 16px)}
+  article,.extra{padding-inline:9px}
+  .row,.brand,.check{gap:5px}
+  h1,.target,article .check{font-size:16px}
+  .log,.sets{gap:4px}
+  .log label{width:54px}
+  .sub{font-size:12px}
+  #status,#effort{font-size:13px}
+  #rest button{padding-inline:9px}
+}
+@media(max-width:335px){
+  .brand img{display:none}
+  article{padding-inline:7px}
+  .tools{gap:4px}
+}
+@media(min-width:650px){
+  header{padding-bottom:18px}
+  #days button{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;min-height:50px}
+  article{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:11px 18px}
+  .tools{grid-column:2;grid-row:1/3;width:334px}
+  .set{width:44px}
+  .log label{width:60px}
+  .sub{margin:0;padding-bottom:4px;flex-wrap:wrap}
+  .target{font-size:16px}
+}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap">
-  <div class="bar">
-    <h1>ماه دوم · محمد</h1>
-    <div class="wk">هفته <div class="seg" id="weeks"></div></div>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l3 1m3-7 2-2"/></symbol>
+</svg>
+<header>
+  <div class="wrap">
+    <div class="row">
+      <div class="line brand">
+        <img src="icon.png" alt="" width="34" height="34">
+        <h1>ماه سوم</h1>
+        <div class="week">
+          <select id="week" aria-label="انتخاب هفته">
+            <option value="1">هفته ۱</option><option value="2">هفته ۲</option>
+            <option value="3">هفته ۳</option><option value="4">هفته ۴</option>
+          </select>
+          <svg aria-hidden="true"><use href="#down"/></svg>
+        </div>
+      </div>
+      <button id="history" class="line" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+        سابقه
+      </button>
+    </div>
+    <nav id="days" aria-label="جلسه تمرین">
+      <button data-day="A"><b>A</b>سینه و پشت</button>
+      <button data-day="B"><b>B</b>پا و پشت</button>
+      <button data-day="C"><b>C</b>متعادل</button>
+    </nav>
   </div>
-  <div class="seg" role="tablist">
-    <button role="tab" data-d="A">A<small>سینه، شانه، پشت</small></button>
-    <button role="tab" data-d="B">B<small>پا، بازو</small></button>
-    <button role="tab" data-d="C">C<small>اسکوات، کمر، شکم</small></button>
+</header>
+<p id="warning" role="alert" hidden>ذخیره روی دستگاه ممکن نیست. با بستن یا تازه کردن صفحه، تغییرات از دست می‌روند.</p>
+<div id="meter">
+  <div class="wrap">
+    <div class="row" id="status" role="status"></div>
+    <div id="track" aria-hidden="true"></div>
   </div>
-</div></div>
-
+</div>
 <main class="wrap">
-  <p class="warm" id="warm"></p>
-  <ol id="list"></ol>
-  <details>
-    <summary>قوانین</summary>
-    <ul>
-      <li>★ = جای حرکت مهدی؛ زیرش نوشته مهدی چه می‌زند</li>
-      <li>وزنه و تکرارِ آخرین ست را بنویس؛ خودکار روی همین گوشی ذخیره می‌شود</li>
-      <li>استراحت ۶۰–۹۰ ثانیه؛ پرس پا، اسکوات و رومانیایی ۲ دقیقه</li>
-      <li>هر ست را با ۱–۲ تکرار ذخیره تمام کن</li>
-      <li>وقتی همه‌ی ست‌ها به سقف تکرار رسید، جلسه‌ی بعد کمترین وزنه را اضافه کن</li>
-      <li>هفته‌ی ۴ سبک: همان وزنه، یک ست کمتر</li>
-      <li>گرم کردن: ۱۵ دقیقه هوازی + فوم‌رول پشت، وال اسلاید ۲×۱۰، کش باند ۲×۱۵، چانه به داخل ۱×۱۰</li>
-      <li>روزانه ~۲۴۰۰ کالری، ۱۶۰–۱۷۰ گرم پروتئین، ۸ تا ۱۰ هزار قدم</li>
-      <li><a href="month1.html" style="color:var(--accent);text-decoration:none;font-weight:600">مشاهده برنامه ماه اول (محمد و مهدی) ←</a></li>
-    </ul>
-  </details>
+  <section class="sheet" aria-label="گرم کردن">
+    <div class="row extra">
+      <button class="check" data-extra="warm">گرم کردن</button>
+      <details id="warmSteps">
+        <summary>۵ دقیقه + حرکات سبک <svg aria-hidden="true"><use href="#down"/></svg></summary>
+      </details>
+    </div>
+    <p id="warmup" hidden>۵ دقیقه تردمیل آرام، وال اسلاید ۲ × ۱۰، باز کردن کش جلوی سینه ۲ × ۱۵ و یک یا دو ست سبک از حرکت اول.</p>
+  </section>
+  <p id="effort"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12h.1"/></svg><span></span></p>
+  <section id="list" class="sheet" aria-label="تمرین‌های قدرتی"></section>
+  <div id="cardio" class="sheet row extra">
+    <button class="check" data-extra="cardio">هوازی پایانی</button>
+    <small>۱۵–۲۰ دقیقه پیاده‌روی تند یا دوچرخه</small>
+  </div>
+  <div id="finish" class="row">
+    <span id="sessionState"></span>
+    <button class="action" id="finishBtn"></button>
+  </div>
+  <section class="sheet guide" aria-label="راهنما">
+    <details>
+      <summary>حرکات روزانه برای خشکی پشت<svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <ul>
+        <li>گربه و شتر، ۱۰ تکرار</li>
+        <li>چرخش آرام بالاتنه، هر طرف ۸ تکرار</li>
+        <li>وال اسلاید، ۲ ست ۱۰ تایی</li>
+        <li>چانه به داخل، ۲ ست ۱۰ تایی</li>
+        <li>کشش سینه کنار چهارچوب در، ۲ بار ۳۰ ثانیه</li>
+        <li>باز کردن کش جلوی سینه، ۲ ست ۱۵ تایی</li>
+        <li>حرکت‌ها را در دامنه راحت و بدون درد انجام بده. به کمرت فشار نیاور.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>راهنمای ثبت و افزایش وزنه<svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <ul>
+        <li>شماره هر ست را بزن تا ثبت شود و زمان استراحت شروع شود. لمس دوباره تیک را برمی‌دارد.</li>
+        <li>با زدن نام حرکت همه ست‌های آن را یک‌جا تیک بزن. وزنه و تکرار آخرین ست را هم می‌توانی بنویسی.</li>
+        <li>اگر حرکتی را انجام ندادی، «پایان جلسه» را بزن. ست‌های خالی تیک نمی‌خورند.</li>
+        <li>بین جلسات یک روز فاصله بگذار. بین ست‌های اصلی ۲ تا ۳ دقیقه و بقیه ۶۰ تا ۹۰ ثانیه استراحت کن.</li>
+        <li>وقتی در تمام ست‌ها با فرم خوب به سقف تکرار رسیدی، دفعه بعد کمی وزنه اضافه کن.</li>
+      </ul>
+    </details>
+  </section>
+  <footer>
+    <p>گزارش‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>
+    <a href="month2.html">ماه دوم</a> · <a href="month1.html">ماه اول</a>
+  </footer>
 </main>
-
+<dialog id="archive" aria-labelledby="archiveHeading">
+  <form method="dialog" class="row">
+    <h2 id="archiveHeading">سابقه تمرین‌ها</h2>
+    <button aria-label="بستن"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </form>
+  <div id="sessions"></div>
+</dialog>
+<div id="rest" hidden>
+  <div class="wrap row">
+    <div class="line"><span>استراحت</span><b id="time" role="timer"></b></div>
+    <div class="line"><button id="addTime">۳۰ ثانیه بیشتر</button><button id="stop">توقف</button></div>
+  </div>
+</div>
 <script>
-// id: log key · sr: sets×reps · note · mh: Mahdi's exercise when swapped ("—" = he's on cardio)
-// m1: month-1 tracker id (start weight) · L: lower body (+5 kg steps) · nw: no weight to log
-const D = {
-  A: { warm: "۱۵ دقیقه هوازی + گرم کردن پوسچر · آخر: ۱۰ دقیقه راه رفتن", x: [
-    { id: "a1", n: "پرس سینه دستگاه", sr: "3×8–12", m1: "C|c2" },
-    { id: "a2", n: "پرس بالا سینه دمبل", sr: "3×8–12", m1: "B|b3" },
-    { id: "a3", n: "فلای معکوس (فلای بک)", sr: "4×12–15", note: "همان دستگاه باترفلای، رو به پد", mh: "باترفلای", m1: "C|c7" },
-    { id: "a4", n: "فیس‌پول", sr: "3×15", note: "همان سیم‌کش", mh: "کراس اور", m1: "B|b6" },
-    { id: "a5", n: "سرشانه دستگاه", sr: "3×8–12" },
-    { id: "a6", n: "تی‌بار", sr: "3×8–12", mh: "سرشانه دمبل", m1: "A|a3" },
-    { id: "a7", n: "نشر جانب دمبل", sr: "3×12–15", m1: "A|a5" },
-    { id: "a8", n: "لت از جلو", sr: "4×8–12", m1: "B|b2" },
-    { id: "a9", n: "قایقی دستگاه", sr: "3×10–12", m1: "B|b5" },
-    { id: "a10", n: "زیربغل دمبل تک خم", sr: "3×10–12", note: "هر طرف · اگر وقت کم بود حذف کن", m1: "C|c5" },
-    { id: "a11", n: "کرانچ دستگاه", sr: "3×12–15" },
-  ]},
-  B: { warm: "۱۵ دقیقه هوازی + گرم کردن پوسچر · آخر: ۱۰ دقیقه راه رفتن", x: [
-    { id: "b0", n: "پرس پا", sr: "4×10–12", note: "وقتی مهدی هنوز هوازی است", mh: "—", m1: "C|c1", L: 1 },
-    { id: "b1", n: "جلو پا دستگاه", sr: "3×12–15", m1: "C|c6", L: 1 },
-    { id: "b2", n: "پشت پا دستگاه", sr: "4×10–12", m1: "A|a4", L: 1 },
-    { id: "b3", n: "داخل و خارج پا دستگاه", sr: "3×15", L: 1 },
-    { id: "b4", n: "فیله کمر ۴۵ درجه", sr: "3×12–15", note: "آرام، از خط صاف عقب‌تر نرو", mh: "وال سیت", m1: "A|a7" },
-    { id: "b5", n: "ساق دستگاه", sr: "3×12–15", m1: "A|a9", L: 1 },
-    { id: "b6", n: "جلو بازو هالتر", sr: "3×8–10" },
-    { id: "b7", n: "فارمر واک", sr: "3×30–40m", note: "دمبل سنگین، صاف بایست · تکرار = متر", mh: "جلو بازو دمبل متوالی", m1: "B|b9" },
-    { id: "b8", n: "جلو بازو سیم‌کش", sr: "3×10–12" },
-    { id: "b9", n: "پشت بازو دمبل تک", sr: "3×10–12" },
-    { id: "b10", n: "فیس‌پول", sr: "3×15", mh: "پشت بازو دستگاه", m1: "B|b6" },
-    { id: "b11", n: "پشت بازو سیم‌کش", sr: "3×10–12", m1: "A|a6" },
-    { id: "b12", n: "زیرشکم خوابیده", sr: "3×12–15", note: "زانو خم، کمر چسبیده به زمین", nw: 1 },
-  ]},
-  C: { warm: "۲۰ دقیقه هوازی + گرم کردن پوسچر · آخر: ۱۰ دقیقه راه رفتن", x: [
-    { id: "c0", n: "ددلیفت رومانیایی", sr: "3×8–10", note: "کمر صاف · وقتی مهدی هنوز هوازی است", mh: "—", m1: "B|b1", L: 1 },
-    { id: "c1", n: "پل باسن (هیپ تراست)", sr: "3×10–12", note: "وقتی مهدی هنوز هوازی است", mh: "—", m1: "C|c4", L: 1 },
-    { id: "c2", n: "اسکوات اسمیت یا گابلت", sr: "4×8–12", note: "با وزنه", mh: "اسکوات بدون وزنه", m1: "A|a1", L: 1 },
-    { id: "c3", n: "استپ آپ با دمبل", sr: "3×10", note: "هر پا" },
-    { id: "c4", n: "برد داگ", sr: "3×8", note: "هر طرف، ۳ ثانیه مکث", mh: "زانو بلند", nw: 1 },
-    { id: "c5", n: "پلانک پهلو", sr: "3×20–30s", note: "هر طرف", mh: "زانو به آرنج", nw: 1 },
-    { id: "c6", n: "کرانچ", sr: "3×15", nw: 1 },
-    { id: "c7", n: "زیرشکم دوچرخه", sr: "3×15", nw: 1 },
-    { id: "c8", n: "پلانک", sr: "3×30–45s", nw: 1 },
-    { id: "c9", n: "ساعد دمبل + ساعد برعکس", sr: "3×15", note: "سوپرست", m1: "C|c11" },
-  ]},
+const legPress = {id:'legPress', name:'پرس پا', sets:3, reps:'۱۰–۱۲', rest:120, m2:'b0'};
+const chestPress = {id:'chest', name:'پرس سینه دستگاه', sets:3, reps:'۸–۱۲', rest:120, m2:'a1'};
+const pushdown = {id:'pushdown', name:'پشت بازو سیم‌کش', sets:2, reps:'۱۲', rest:75, m2:'b11'};
+const plan = {
+  A: [
+    legPress, chestPress,
+    {id:'supportedRow', name:'زیربغل با تکیه‌گاه سینه', sets:4, reps:'۸–۱۲', rest:120},
+    {id:'curlSeated', name:'پشت پا نشسته', sets:3, reps:'۱۰–۱۲', rest:90, m2:'b2'},
+    {id:'lateral', name:'نشر جانب دمبل', sets:3, reps:'۱۲–۱۵', rest:75, m2:'a7'},
+    {id:'facePull', name:'فیس‌پول', sets:3, reps:'۱۵', rest:75, m2:'b10'},
+    pushdown,
+    {id:'deadBug', name:'دد باگ', sets:2, reps:'۱۰', rest:60, perSide:true}
+  ],
+  B: [
+    {id:'hack', name:'هاک اسکوات', sets:3, reps:'۸–۱۲', rest:120},
+    {id:'pulldown', name:'لت از جلو', sets:4, reps:'۸–۱۲', rest:120, m2:'a8'},
+    {id:'incline', name:'پرس بالاسینه دمبل', sets:3, reps:'۸–۱۲', rest:120, m2:'a2'},
+    {id:'thrust', name:'هیپ تراست', sets:3, reps:'۱۰–۱۲', rest:120, m2:'c1'},
+    {id:'reverse', name:'فلای معکوس دستگاه', sets:3, reps:'۱۲–۱۵', rest:75, m2:'a3'},
+    {id:'biceps', name:'جلو بازو دمبل', sets:3, reps:'۱۰–۱۲', rest:75},
+    {id:'calf', name:'ساق پا دستگاه', sets:3, reps:'۱۵', rest:75, m2:'b5'},
+    {id:'birdDog', name:'برد داگ', sets:2, reps:'۱۰', rest:60, perSide:true}
+  ],
+  C: [
+    legPress,
+    {id:'cableRow', name:'قایقی سیم‌کش', sets:4, reps:'۱۰–۱۲', rest:120},
+    {...chestPress, reps:'۱۰–۱۲'},
+    {id:'curlLying', name:'پشت پا خوابیده', sets:3, reps:'۱۲', rest:90},
+    {id:'cableLateral', name:'نشر جانب سیم‌کش', sets:3, reps:'۱۲–۱۵', rest:75},
+    {id:'hammer', name:'جلو بازو چکشی', sets:2, reps:'۱۲', rest:75},
+    pushdown,
+    {id:'sidePlank', name:'پلانک پهلو', sets:3, reps:'۲۰–۳۰', rest:60, perSide:true, timed:true}
+  ]
+};
+const effort = [
+  'وزنه‌ای انتخاب کن که ۳ تکرار دیگر بتوانی بزنی.',
+  'تکرارها را بیشتر کن و ۲ تکرار ذخیره نگه دار.',
+  'اگر آماده‌ای وزنه را بیشتر کن، با ۱ تا ۲ تکرار ذخیره.',
+  'اگر خسته‌ای از هر حرکت یک ست کمتر بزن.'
+];
+const $ = s => document.querySelector(s);
+const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const norm = s => String(s ?? '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+  .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g,'.');
+const number = (value,field) => {
+  const s = norm(value);
+  return (field === 'kg' ? /^\d{1,4}(\.\d{0,2})?$/ : /^\d{1,4}$/).test(s) ? s : '';
+};
+const dateLabel = time => new Date(time).toLocaleDateString('fa-IR',{day:'numeric',month:'long'});
+const days = Object.keys(plan);
+const slots = [1,2,3,4].flatMap(week => days.map(day => ({week,day})));
+const key = slot => `gym3|m|${slot.week}|${slot.day}`;
+const tick = '<svg aria-hidden="true"><use href="#tick"/></svg>';
+const box = `<span class="box">${tick}</span>`;
+
+// Keep this tab usable when storage is disabled or full.
+const memory = new Map();
+function read(k) {
+  if (memory.has(k)) return memory.get(k);
+  try {
+    const value = JSON.parse(localStorage.getItem(k));
+    if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  } catch { $('#warning').hidden = false; }
+  return {};
+}
+function save(k,value) {
+  try {
+    localStorage.setItem(k,JSON.stringify(value));
+    memory.delete(k);
+  } catch {
+    memory.set(k,value);
+    $('#warning').hidden = false;
+  }
+}
+function load(slot) {
+  const data = read(key(slot));
+  const log = {warm:data.warm === true, cardio:data.cardio === true, finished:data.finished === true};
+  if (Number.isFinite(data.date)) log.date = data.date;
+  for (const ex of plan[slot.day]) {
+    const row = data[ex.id];
+    log[ex.id] = {
+      sets:Array.from({length:ex.sets}, (_,i) => row?.sets?.[i] === true),
+      kg:number(row?.kg,'kg'), r:number(row?.r,'r')
+    };
+  }
+  return log;
+}
+function progress(day,log) {
+  let total = 0, count = 0, done = 0;
+  let started = log.warm || log.cardio;
+  for (const ex of plan[day]) {
+    const row = log[ex.id];
+    const n = row.sets.filter(Boolean).length;
+    total += ex.sets;
+    count += n;
+    if (n === ex.sets) done++;
+    if (n || row.kg || row.r) started = true;
+  }
+  return {total,count,done,started,complete:count === total || log.finished};
+}
+
+const ui = read('gym3|ui');
+let slot = slots.find(s => s.week === ui.week && s.day === ui.day) || slots[0];
+let log;
+function previous(ex) {
+  for (let i=slots.indexOf(slot)-1; i>=0; i--) {
+    const prev = slots[i];
+    const kg = number(read(key(prev))[ex.id]?.kg,'kg');
+    if (kg) return `دفعه قبل ${fa(kg)} کیلو`;
+  }
+  if (ex.m2) {
+    for (let w=4; w>0; w--) {
+      const kg = number(read(`gym2|m|${w}|${ex.m2[0].toUpperCase()}|${ex.m2}`).kg,'kg');
+      if (kg) return `ماه دوم ${fa(kg)} کیلو`;
+    }
+  }
+  return '';
+}
+
+function exercise(ex) {
+  const row = log[ex.id];
+  const rest = ex.rest === 120 ? '۲ دقیقه' : fa(ex.rest) + ' ثانیه';
+  const field = (name,label) => `<label><span>${label}</span>
+    <input data-field="${name}" inputmode="${name === 'kg' ? 'decimal' : 'numeric'}" autocomplete="off"
+      aria-label="${ex.name}، ${label} آخرین ست" value="${row[name]}" placeholder="–">
+    </label>`;
+  return `<article data-id="${ex.id}" aria-label="${ex.name}">
+    <div class="row">
+      <button class="check" data-all aria-label="همه ست‌های ${ex.name}">${box}${ex.name}</button>
+      <span class="target">${fa(ex.sets)} × ${ex.reps}</span>
+    </div>
+    <div class="row sub">
+      <span class="line"><svg aria-hidden="true"><use href="#clock"/></svg>استراحت ${rest}</span>
+      <small>${ex.perSide ? (ex.timed ? 'ثانیه برای هر طرف' : 'تکرار برای هر طرف') : previous(ex)}</small>
+    </div>
+    <div class="row tools">
+      <div class="sets">${row.sets.map((_,i) =>
+        `<button class="set" data-set="${i}" aria-label="${ex.name}، ست ${fa(i+1)}"></button>`).join('')}</div>
+      <div class="log">
+        ${ex.perSide ? '' : field('kg','کیلو')}
+        ${field('r',ex.timed ? 'ثانیه' : 'تکرار')}
+      </div>
+    </div>
+  </article>`;
+}
+function refresh() {
+  const {week,day} = slot;
+  const p = progress(day,log);
+  for (const btn of document.querySelectorAll('[data-extra]')) {
+    btn.setAttribute('aria-pressed',log[btn.dataset.extra]);
+  }
+  for (const card of $('#list').children) {
+    const sets = log[card.dataset.id].sets;
+    const all = sets.every(Boolean);
+    card.classList.toggle('done',all);
+    card.querySelector('[data-all]').setAttribute('aria-pressed',all);
+    card.querySelectorAll('.set').forEach((btn,i) => {
+      btn.setAttribute('aria-pressed',sets[i]);
+      btn.innerHTML = sets[i] ? tick : fa(i+1);
+    });
+  }
+  $('#status').innerHTML = `<span>هفته ${fa(week)} · جلسه <bdi>${day}</bdi></span>
+    <b>${fa(p.done)} از ${fa(plan[day].length)} حرکت</b><span>${fa(p.count)} از ${fa(p.total)} ست</span>`;
+  $('#track').innerHTML = plan[day].map(ex =>
+    `<i style="--progress:${100*log[ex.id].sets.filter(Boolean).length/ex.sets}%"></i>`).join('');
+  $('#sessionState').textContent = p.complete ? 'پایان تمرین · ' + dateLabel(log.date) :
+    p.started ? 'در حال تمرین' : 'هنوز شروع نکردی';
+  const finish = $('#finishBtn');
+  finish.disabled = !p.started;
+  finish.textContent = log.finished ? 'ادامه تمرین' : p.complete ?
+    (slot === slots.at(-1) ? 'مشاهده سابقه' : 'جلسه بعد') : 'پایان جلسه';
+}
+function select(next) {
+  stopTimer();
+  slot = next;
+  log = load(slot);
+  save('gym3|ui',slot);
+  $('#week').value = slot.week;
+  for (const btn of $('#days').children) btn.setAttribute('aria-pressed',btn.dataset.day === slot.day);
+  $('#effort span').textContent = effort[slot.week-1];
+  $('#list').innerHTML = plan[slot.day].map(exercise).join('');
+  refresh();
+}
+function navigate(week,day) {
+  select(slots.find(s => s.week === week && s.day === day));
+  window.scrollTo(0,0);
+}
+function record() {
+  if (progress(slot.day,log).started) log.date ||= Date.now();
+  else {
+    delete log.date;
+    log.finished = false;
+  }
+  save(key(slot),log);
+  refresh();
+}
+
+function openHistory() {
+  $('#sessions').innerHTML = slots.map(s => {
+    const data = load(s);
+    const p = progress(s.day,data);
+    const label = p.complete ? 'تمام شد' : p.started ? 'ناتمام' : 'شروع نشده';
+    const date = data.date ? `<small>${dateLabel(data.date)}</small>` : '';
+    return `${s.day === 'A' ? `<h3>هفته ${fa(s.week)}</h3>` : ''}
+      <button class="row" data-week="${s.week}" data-day="${s.day}">
+        <span class="line">جلسه <bdi>${s.day}</bdi> ${date}</span>
+        <span class="line ${p.complete ? 'complete' : ''}">
+          ${p.started ? `<small>${fa(p.count)} از ${fa(p.total)} ست</small>` : ''}
+          ${label} ${p.complete ? tick : ''}
+        </span>
+      </button>`;
+  }).join('');
+  $('#archive').showModal();
+}
+$('#history').onclick = openHistory;
+$('#sessions').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  $('#archive').close();
+  navigate(+button.dataset.week,button.dataset.day);
+};
+$('#week').onchange = e => navigate(+e.target.value,slot.day);
+$('#days').onclick = event => {
+  const button = event.target.closest('button');
+  if (button && button.dataset.day !== slot.day) navigate(slot.week,button.dataset.day);
+};
+$('#warmSteps').ontoggle = event => { $('#warmup').hidden = !event.target.open; };
+for (const btn of document.querySelectorAll('[data-extra]')) {
+  btn.insertAdjacentHTML('afterbegin',box);
+  btn.onclick = () => {
+    const field = btn.dataset.extra;
+    log[field] = !log[field];
+    record();
+  };
+}
+$('#list').onclick = event => {
+  const btn = event.target.closest('button');
+  if (!btn) return;
+  const id = btn.closest('article').dataset.id;
+  const sets = log[id].sets;
+  log.finished = false;
+  stopTimer();
+  if (btn.hasAttribute('data-all')) {
+    sets.fill(!sets.every(Boolean));
+  } else {
+    const i = +btn.dataset.set;
+    sets[i] = !sets[i];
+    if (sets[i] && !sets.every(Boolean)) startTimer(plan[slot.day].find(ex => ex.id === id).rest);
+  }
+  record();
+};
+$('#list').oninput = event => {
+  const input = event.target;
+  const field = input.dataset.field;
+  const row = log[input.closest('article').dataset.id];
+  const value = number(input.value,field);
+  if (!value && input.value) {
+    input.value = row[field];
+    return;
+  }
+  row[field] = value;
+  record();
+};
+$('#finishBtn').onclick = () => {
+  stopTimer();
+  const {count,total} = progress(slot.day,log);
+  if (count === total) {
+    const next = slots[slots.indexOf(slot)+1];
+    if (next) navigate(next.week,next.day);
+    else openHistory();
+  } else {
+    log.finished = !log.finished;
+    record();
+  }
 };
 
-const fa = s => String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
-const norm = s => String(s).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫,،]/g, ".");
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-
-// storage can throw (private mode); fall back to memory so the page still works
-const mem = {};
-const get = k => { try { const v = localStorage.getItem(k); if (v != null) return v; } catch (e) {} return mem[k] ?? null; };
-const set = (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} };
-const read = k => { try { const o = JSON.parse(get(k) || "null"); return o && typeof o === "object" ? o : null; } catch (e) { return null; } };
-const key = (w, d, id) => `gym2|m|${w}|${d}|${id}`;
-
-let ui = read("gym2|ui") || {};
-let week = [1, 2, 3, 4].includes(ui.week) ? ui.week : 1;
-let day = "A";
-
-// latest earlier week this month, else month-1 tracker log (same site, key gym1|m|week|day|id)
-function last(d, ex) {
-  for (let w = week - 1; w >= 1; w--) { const l = read(key(w, d, ex.id)); if (l && l.kg) return { ...l, w }; }
-  if (ex.m1) { const [md, mid] = ex.m1.split("|");
-    for (let w = 4; w >= 1; w--) { const l = read(`gym1|m|${w}|${md}|${mid}`); if (l && l.kg) return { ...l, m1: true }; } }
-  return null;
+let interval, end;
+function stopTimer() {
+  clearInterval(interval);
+  $('#rest').hidden = true;
 }
-
-function hint(ex, lt) {
-  if (ex.nw) return "";
-  if (!lt) return week === 1 ? "وزنه‌ای که تکرار هدف را با ۲ تکرار ذخیره بزنی" : "";
-  const kg = parseFloat(norm(lt.kg)), r = parseInt(norm(lt.r), 10);
-  const prev = `${fa(lt.kg)} کیلو${lt.r ? " × " + fa(lt.r) : ""}`;
-  if (lt.m1) return `ماه ۱: ${prev} · <b>از همین شروع کن</b>`;
-  if (week === 4) return `هفته ${fa(lt.w)}: ${prev} · <b>همان وزنه، یک ست کمتر</b>`;
-  const top = Math.max(...(ex.sr.split("×")[1].match(/\d+/g) || [0]).map(Number));
-  if (!(kg > 0) || isNaN(r)) return `هفته ${fa(lt.w)}: ${prev}`;
-  if (r >= top) return `هفته ${fa(lt.w)}: ${prev} · <b>↑ ${fa(+(kg + (ex.L ? 5 : 2.5)).toFixed(1))} کیلو</b>`;
-  return `هفته ${fa(lt.w)}: ${prev} · <b>همان وزنه، ${fa(Math.min(top, r + 2))} تکرار</b>`;
+function updateTimer() {
+  const left = Math.ceil((end-Date.now())/1000);
+  if (left <= 0) {
+    stopTimer();
+    navigator.vibrate?.([180,80,180]);
+    return;
+  }
+  $('#time').textContent = fa(`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`);
 }
-
-function show(d) {
-  if (D[d]) day = d;
-  document.getElementById("weeks").innerHTML = [1, 2, 3, 4].map(w => `<button data-w="${w}" aria-pressed="${w === week}">${fa(w)}</button>`).join("");
-  document.querySelectorAll("[data-d]").forEach(b => b.setAttribute("aria-selected", b.dataset.d === day));
-  document.getElementById("warm").textContent = D[day].warm;
-  document.getElementById("list").innerHTML = D[day].x.map((ex, i) => {
-    const l = read(key(week, day, ex.id)) || {};
-    return `<li class="${ex.mh ? "swap" : ""}">
-      <span class="n">${fa(i + 1)}</span>
-      <div class="ex"><b>${esc(ex.n)}</b>${ex.note ? `<span>${esc(ex.note)}</span>` : ""}${ex.mh ? `<span class="m">مهدی: ${esc(ex.mh === "—" ? "هوازی" : ex.mh)}</span>` : ""}</div>
-      <span class="sr">${fa(ex.sr)}</span>
-      ${ex.nw ? "" : `<div class="log">
-        <input data-id="${ex.id}" data-f="kg" inputmode="decimal" placeholder="کیلو" aria-label="وزنه ${esc(ex.n)}" value="${esc(l.kg || "")}">
-        <input data-id="${ex.id}" data-f="r" inputmode="numeric" placeholder="تکرار" aria-label="تکرار ${esc(ex.n)}" value="${esc(l.r || "")}">
-        <span class="hint">${hint(ex, last(day, ex))}</span>
-      </div>`}
-    </li>`;
-  }).join("");
-  history.replaceState(null, "", "#" + day);
+function startTimer(seconds) {
+  end = Date.now()+seconds*1000;
+  updateTimer();
+  $('#rest').hidden = false;
+  interval = setInterval(updateTimer,250);
 }
-
-document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => show(b.dataset.d));
-document.getElementById("weeks").onclick = e => {
-  const w = +e.target.dataset.w; if (!w) return;
-  week = w; set("gym2|ui", JSON.stringify({ week })); show();
-};
-document.getElementById("list").addEventListener("input", e => {
-  const { id, f } = e.target.dataset; if (!id) return;
-  const k = key(week, day, id), l = read(k) || {};
-  l[f] = e.target.value.trim(); set(k, JSON.stringify(l));
-});
-show(location.hash.slice(1));
+$('#stop').onclick = stopTimer;
+$('#addTime').onclick = () => { end += 30000; updateTimer(); };
+select(slot);
 </script>
 </body>
 </html>
