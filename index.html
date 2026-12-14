@@ -86,27 +86,53 @@ details[open] summary svg{transform:rotate(180deg)}
 #warmup{padding:6px 14px 12px}
 #effort{color:var(--muted);font-size:14px;margin:12px 3px 8px;display:flex;align-items:center;gap:6px}
 #effort svg{width:18px;height:18px;color:var(--green)}
-article{padding:6px 14px 15px}
+article{padding:12px 14px 14px}
 article.done{background:var(--tint)}
 article:first-child{border-radius:17px 17px 0 0}
 article:last-child{border-radius:0 0 17px 17px}
 article .check{font-size:17px}
-.target{font-size:17px;font-weight:800;direction:ltr;white-space:nowrap;letter-spacing:.3px}
-.sub{font-size:13px;color:var(--muted);min-height:21px;margin-bottom:10px;gap:4px}
-.sub .line{gap:4px}
-.sub svg{width:16px;height:16px}
-.sub small{font-size:inherit;color:var(--green)}
-.sets,.log{display:flex;gap:6px}
-.sets{flex-shrink:0}
-.log{min-width:0}
-.set{background:var(--field);border:1px solid var(--line);width:clamp(44px,12vw,56px);border-radius:12px;font-size:18px;font-weight:700;display:grid;place-items:center}
+.target{font-size:16px;font-weight:800;direction:ltr;white-space:nowrap;color:var(--ink)}
+.sub{font-size:13px;color:var(--muted);gap:4px;flex-wrap:wrap}
+.sub svg{width:16px;height:16px;margin-inline-start:6px}
+.preview{display:grid;place-items:center;position:relative;border-radius:12px;flex-shrink:0;overflow:hidden;background:var(--night)}
+.preview img{object-fit:cover;display:block;width:clamp(82px,26vw,114px);height:72px}
+.preview svg{position:absolute;color:white;background:#0a2329c9;border:1px solid #ffffffad;border-radius:50%;width:30px;height:30px;padding:4px;fill:currentColor}
+.tools{margin-top:12px}
+.sets{display:flex;gap:6px}
+.set{background:var(--field);border:1px solid var(--edge);width:clamp(44px,13vw,56px);border-radius:12px;font-size:18px;font-weight:700;display:grid;place-items:center}
 .set svg{stroke-width:2.6}
-.log label{display:grid;justify-items:center;position:relative;width:clamp(55px,16vw,76px);min-width:0}
-.log span{position:absolute;top:-7px;line-height:17px;font-size:12px;color:var(--muted);background:var(--sheet);padding-inline:4px;pointer-events:none}
-.done .log span{background:var(--tint)}
-input{padding:8px 2px 0;width:100%;height:44px;text-align:center;direction:ltr;border:1px solid var(--edge);border-radius:10px;background:transparent;font-size:17px;line-height:1.4;font-weight:600}
+.toggle{color:var(--green);font-size:14px;padding:5px 8px;gap:5px}
+.toggle svg{width:18px}
+.toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.past,.note,#english,#credit{font-size:13px;color:var(--muted)}
+.past{margin-top:10px}
+.tip{font-size:14px;color:var(--green);font-weight:600;margin-top:8px}
+.next{padding-top:8px;border-top:1px solid var(--edge)}
+.log{padding-top:8px;margin-top:8px;border-top:1px solid var(--edge)}
+.entries{display:grid;grid-template-columns:28px 1fr 1fr 60px;align-items:center;justify-items:center;gap:7px;text-align:center}
+.entries.bodyweight{grid-template-columns:28px 1fr 60px}
+.entries span{font-size:13px;color:var(--muted)}
+.entries .set{width:44px}
+.log label{font-size:14px;margin:12px 0 4px}
+.log select,input{height:44px;background:var(--sheet);border:1px solid var(--edge);border-radius:10px;text-align:center;font-size:16px}
+.log select{padding-inline:6px}
+input{padding:3px;width:100%;direction:ltr;font-weight:600}
 input::placeholder{color:var(--muted);font-weight:400}
 input:focus{border-color:var(--green)}
+#clip{width:100%;max-height:42dvh;display:block;background:#0b1c22;object-fit:contain;border-radius:12px}
+#demo{width:min(540px,95%);padding-inline:14px}
+#demo form{z-index:1}
+#demo form button{flex-shrink:0}
+#demoHeading{font-size:17px}
+#slow{font-size:13px;color:var(--green);padding:4px 7px;border-radius:12px;white-space:nowrap}
+#slow[aria-pressed=true]{color:var(--on);background:var(--green)}
+#instructions{font-size:15px;line-height:1.75;padding-inline-start:22px;margin:14px 0}
+#instructions li+li{margin-top:8px}
+#instructions li::marker{font-weight:bold;color:var(--green)}
+#credit{border-top:1px solid var(--line);padding-top:10px}
+#archive>a{display:block;text-align:center;padding:14px 0 4px}
+.drill{color:var(--green);font-size:14px;gap:6px}
+.drill svg{fill:currentColor;width:18px}
 #cardio{margin-top:12px}
 #finish{margin:14px 0 18px;font-weight:600;font-size:14px}
 .action{background:var(--green);color:var(--on);padding:4px 18px;border-radius:12px;font-size:15px}
@@ -135,8 +161,8 @@ dialog form button{display:grid;place-items:center;width:44px;background:var(--f
   article,.extra{padding-inline:9px}
   .row,.brand,.check{gap:5px}
   h1,.target,article .check{font-size:16px}
-  .log,.sets{gap:4px}
-  .log label{width:54px}
+  .sets{gap:4px}
+  .toggle{padding-inline:3px}
   .sub{font-size:12px}
   #status,#effort{font-size:13px}
   #rest button{padding-inline:9px}
@@ -149,12 +175,12 @@ dialog form button{display:grid;place-items:center;width:44px;background:var(--f
 @media(min-width:650px){
   header{padding-bottom:18px}
   #days button{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;min-height:50px}
-  article{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:11px 18px}
-  .tools{grid-column:2;grid-row:1/3;width:334px}
+  article{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:14px 18px}
+  .heading{flex-direction:row-reverse;justify-content:flex-end;gap:14px}
+  .tools{grid-column:2;grid-row:1;margin:0;gap:14px}
   .set{width:44px}
-  .log label{width:60px}
-  .sub{margin:0;padding-bottom:4px;flex-wrap:wrap}
-  .target{font-size:16px}
+  .log,.past,.tip{grid-column:1/-1}
+
 }
 </style>
 </head>
@@ -184,9 +210,9 @@ dialog form button{display:grid;place-items:center;width:44px;background:var(--f
       </button>
     </div>
     <nav id="days" aria-label="جلسه تمرین">
-      <button data-day="A"><b>A</b>سینه و پشت</button>
-      <button data-day="B"><b>B</b>پا و پشت</button>
-      <button data-day="C"><b>C</b>متعادل</button>
+      <button data-day="A"><b>A</b>پا و پرس</button>
+      <button data-day="B"><b>B</b>لگن و تک‌پا</button>
+      <button data-day="C"><b>C</b>تأکید بر پشت</button>
     </nav>
   </div>
 </header>
@@ -205,7 +231,12 @@ dialog form button{display:grid;place-items:center;width:44px;background:var(--f
         <summary>۵ دقیقه + حرکات سبک <svg aria-hidden="true"><use href="#down"/></svg></summary>
       </details>
     </div>
-    <p id="warmup" hidden>۵ دقیقه تردمیل آرام، وال اسلاید ۲ × ۱۰، باز کردن کش جلوی سینه ۲ × ۱۵ و یک یا دو ست سبک از حرکت اول.</p>
+    <div id="warmup" hidden>
+      <p>۵ دقیقه راه برو. پیش از اولین حرکت پایین‌تنه و بالاتنه، یک یا دو ست سبک از همان حرکت انجام بده.</p>
+      <p>برای خشکی شانه و پشت، این دو حرکت را در دامنه راحت امتحان کن. در روزهای استراحت هم اختیاری‌اند.</p>
+      <button class="line drill" data-demo="wall" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg>وال اسلاید · ۸ تکرار</button>
+      <button class="line drill" data-demo="band" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg>باز کردن کش · ۱۲ تکرار</button>
+    </div>
   </section>
   <p id="effort"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12h.1"/></svg><span></span></p>
   <section id="list" class="sheet" aria-label="تمرین‌های قدرتی"></section>
@@ -219,31 +250,39 @@ dialog form button{display:grid;place-items:center;width:44px;background:var(--f
   </div>
   <section class="sheet guide" aria-label="راهنما">
     <details>
-      <summary>حرکات روزانه برای خشکی پشت<svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <summary>برنامه چهار هفته و افزایش وزنه<svg aria-hidden="true"><use href="#down"/></svg></summary>
       <ul>
-        <li>گربه و شتر، ۱۰ تکرار</li>
-        <li>چرخش آرام بالاتنه، هر طرف ۸ تکرار</li>
-        <li>وال اسلاید، ۲ ست ۱۰ تایی</li>
-        <li>چانه به داخل، ۲ ست ۱۰ تایی</li>
-        <li>کشش سینه کنار چهارچوب در، ۲ بار ۳۰ ثانیه</li>
-        <li>باز کردن کش جلوی سینه، ۲ ست ۱۵ تایی</li>
-        <li>حرکت‌ها را در دامنه راحت و بدون درد انجام بده. به کمرت فشار نیاور.</li>
+        <li>هر هفته با یک روز فاصله، مثلاً شنبه، دوشنبه و چهارشنبه، جلسات A و B و C را به ترتیب انجام بده.</li>
+        <li>هفته اول وزنه‌ای بردار که با فرم خوب به حداقل تکرار برسی و هنوز ۳ تکرار در توانت بماند. ست‌های گرم کردن را حساب نکن.</li>
+        <li>هفته دوم تا چهارم، با ۱ تا ۲ تکرار ذخیره پیش برو. اگر ۲ تکرار در توانت مانده، یک تکرار به یکی از ست‌ها اضافه کن.</li>
+        <li>مثال برای ۳ ست ۸ تا ۱۲ تایی با دمبل ۱۲ کیلویی، اگر ۱۰، ۱۰ و ۹ زدی، هدف بعد ۱۰، ۱۰ و ۱۰ است.</li>
+        <li>وقتی همه ست‌ها را با وزنه یکسان تا سقف بازه، با فرم خوب و دست‌کم ۲ تکرار ذخیره زدی، کوچک‌ترین پله وزنه را اضافه کن. از کف بازه شروع کن.</li>
+        <li>اگر به کف بازه نمی‌رسی، اول استراحت را بیشتر کن. اگر باز هم سخت است، یک پله سبک‌تر برو. با درد یا تغییر فرم ادامه نده.</li>
+        <li>در هفته چهارم اگر خستگی باقی مانده، یک ست از هر حرکت کم کن و «پایان جلسه» را بزن. ست‌های خالی تیک نمی‌خورند.</li>
       </ul>
     </details>
     <details>
-      <summary>راهنمای ثبت و افزایش وزنه<svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <summary>ثبت تمرین و استراحت<svg aria-hidden="true"><use href="#down"/></svg></summary>
       <ul>
-        <li>شماره هر ست را بزن تا ثبت شود و زمان استراحت شروع شود. لمس دوباره تیک را برمی‌دارد.</li>
-        <li>با زدن نام حرکت همه ست‌های آن را یک‌جا تیک بزن. وزنه و تکرار آخرین ست را هم می‌توانی بنویسی.</li>
-        <li>اگر حرکتی را انجام ندادی، «پایان جلسه» را بزن. ست‌های خالی تیک نمی‌خورند.</li>
-        <li>بین جلسات یک روز فاصله بگذار. بین ست‌های اصلی ۲ تا ۳ دقیقه و بقیه ۶۰ تا ۹۰ ثانیه استراحت کن.</li>
-        <li>وقتی در تمام ست‌ها با فرم خوب به سقف تکرار رسیدی، دفعه بعد کمی وزنه اضافه کن.</li>
+        <li>برای دیدن حرکت، تصویرش را بزن. شماره هر ست را بزن تا تیک بخورد و بین ست‌ها زمان‌سنج شروع شود. لمس دوباره تیک را برمی‌دارد.</li>
+        <li>نام حرکت همه ست‌های آن را یک‌جا تیک می‌زند. در «ثبت ست‌ها» وزنه و تعداد واقعی هر ست را جدا بنویس. ذخیره یعنی چند تکرار دیگر با فرم خوب می‌توانستی بزنی.</li>
+        <li>برای هدف جلسه بعد، همه ست‌ها را تیک بزن و ثبت کن. در حرکت یک‌طرفه، تکرار سمت ضعیف‌تر را وارد کن.</li>
+        <li>۱۵ تا ۲۰ دقیقه هوازی بعد تمرین و پیاده‌روی در روزهای دیگر کمک می‌کند به ۱۵۰ دقیقه فعالیت متوسط در هفته برسی.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>چرا این حرکت‌ها؟<svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <ul>
+        <li>پرس پا و اسکوات بلغاری را برای تقویت ران و باسن انجام بده. در ددلیفت رومانیایی از لگن خم می‌شوی و در پشت پا نشسته زانو را خم می‌کنی. این دو حرکت عضلات پشت ران را به دو روش تمرین می‌دهند.</li>
+        <li>حرکت پارویی و لت از جلو، عضلات پشت را از دو جهت درگیر می‌کنند. پرس سینه، پارویی و پرس پا در دو جلسه تکرار می‌شوند تا پیشرفتت را با همان وسیله و دامنه حرکت بسنجی.</li>
+        <li>برای کنترل تنه، دد باگ را آرام انجام بده. تمرین‌ها ممکن است خشکی را کمتر کنند. اگر گردی پشت ثابت است یا بیشتر می‌شود، برای ارزیابی به فیزیوتراپیست یا پزشک مراجعه کن.</li>
+        <li><a href="https://doi.org/10.1249/MSS.0000000000003897">راهنمای تمرین مقاومتی ACSM</a>، <a href="https://doi.org/10.7717/peerj.14142">افزایش تکرار یا وزنه</a>، <a href="https://doi.org/10.1136/bmjsem-2024-002363">تمرین در دوره کاهش وزن</a> و <a href="https://www.nhs.uk/conditions/kyphosis/">راهنمای NHS برای گردی پشت</a></li>
       </ul>
     </details>
   </section>
   <footer>
     <p>گزارش‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>
-    <a href="month2.html">ماه دوم</a> · <a href="month1.html">ماه اول</a>
+    <a href="month3-v1.html">ماه سوم قبلی</a> · <a href="month2.html">ماه دوم</a> · <a href="month1.html">ماه اول</a>
   </footer>
 </main>
 <dialog id="archive" aria-labelledby="archiveHeading">
@@ -252,6 +291,18 @@ dialog form button{display:grid;place-items:center;width:44px;background:var(--f
     <button aria-label="بستن"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
   </form>
   <div id="sessions"></div>
+  <a href="month3-v1.html">سوابق نسخه قبلی ماه سوم</a>
+</dialog>
+<dialog id="demo" aria-labelledby="demoHeading">
+  <form method="dialog" class="row">
+    <div><h2 id="demoHeading"></h2><p id="english" dir="ltr"></p></div>
+    <button type="button" id="slow" aria-pressed="false">پخش آهسته</button>
+    <button aria-label="بستن"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </form>
+  <video id="clip" playsinline muted controls loop aria-labelledby="demoHeading" aria-describedby="instructions"></video>
+  <p id="unavailable" hidden>فیلم بارگذاری نشد. راهنمای حرکت را در زیر بخوان.</p>
+  <ol id="instructions"></ol>
+  <p id="credit">ویدیو از Goulart در <a href="https://github.com/Mohammad78SD/gym-plan/tree/main/demos">wger و فهرست منابع</a> · نسخه کوتاه و بی‌صدا با تنظیم کادر و سرعت · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
 </dialog>
 <div id="rest" hidden>
   <div class="wrap row">
@@ -260,45 +311,112 @@ dialog form button{display:grid;place-items:center;width:44px;background:var(--f
   </div>
 </div>
 <script>
-const legPress = {id:'legPress', name:'پرس پا', sets:3, reps:'۱۰–۱۲', rest:120, m2:'b0'};
-const chestPress = {id:'chest', name:'پرس سینه دستگاه', sets:3, reps:'۸–۱۲', rest:120, m2:'a1'};
-const pushdown = {id:'pushdown', name:'پشت بازو سیم‌کش', sets:2, reps:'۱۲', rest:75, m2:'b11'};
+const moves = {
+  legPress: {
+    name:'پرس پا ۴۵ درجه', en:'45° Leg Press', sets:3, min:8, max:12, rest:150, m2:'b0',
+    cues:['کف هر دو پا را به عرض شانه روی صفحه بگذار. پشتی را طوری تنظیم کن که لگن روی آن بماند.',
+      'زانوها را هم‌جهت با پنجه‌ها خم کن. قبل از بلند شدن لگن توقف کن.',
+      'با تمام کف پا فشار بده و زانوها را با ضربه قفل نکن.']
+  },
+  dbPress: {
+    name:'پرس سینه دمبل', en:'Flat Dumbbell Bench Press', sets:3, min:8, max:12, rest:120, db:true,
+    cues:['روی نیمکت صاف دراز بکش. پاها روی زمین و کتف‌ها روی نیمکت بمانند.',
+      'دمبل‌ها را تا کنار سینه پایین بیاور. ساعدها عمودی و آرنج‌ها کمی نزدیک به تنه باشند.',
+      'دمبل‌ها را بالای سینه پرس کن. برای نشستن آن‌ها را با کنترل روی ران‌ها برگردان.']
+  },
+  machineRow: {
+    name:'پارویی دستگاه با تکیه‌گاه', en:'Chest-Supported Machine Row', sets:3, min:8, max:12, rest:120,
+    cues:['صندلی را تنظیم کن تا سینه روی پد و دستگیره‌ها در راستای زیر سینه باشند.',
+      'آرنج‌ها را به عقب ببر و دستگیره‌ها را به طرف دنده‌ها بکش. سینه را از پد جدا نکن.',
+      'آرام دست‌ها را باز کن. بگذار کتف‌ها روی قفسه سینه حرکت کنند.']
+  },
+  curlSeated: {
+    name:'پشت پا نشسته', en:'Seated Leg Curl', sets:3, min:10, max:15, rest:90,
+    cues:['محور دستگاه را کنار مفصل زانو تنظیم کن. پد پایین پشت ساق، کمی بالای پاشنه باشد.',
+      'پد ران را محکم کن. زانوها را خم کن و پاشنه‌ها را به زیر صندلی بکش.',
+      'لگن را روی صندلی نگه دار و وزنه را آرام برگردان.']
+  },
+  lateral: {
+    name:'نشر جانب دمبل', en:'Dumbbell Lateral Raise', sets:2, min:12, max:20, rest:75, db:true, m2:'a7',
+    cues:['وزنه سبک بردار. آرنج‌ها کمی خم و دست‌ها کمی جلوتر از خط شانه باشند.',
+      'آرنج‌ها را به طرفین تا حدود ارتفاع شانه بالا ببر. اگر راحت نیستی زودتر توقف کن.',
+      'بدون تاب دادن بدن یا پرتاب وزنه، دمبل‌ها را آرام پایین بیاور.']
+  },
+  rope: {
+    name:'پشت بازو طناب', en:'Rope Triceps Pushdown', sets:2, min:10, max:15, rest:75,
+    cues:['طناب را به قرقره بالا وصل کن. آرنج‌ها را نزدیک پهلو نگه دار.',
+      'آرنج‌ها را باز کن و در پایین حرکت دو سر طناب را کمی از هم جدا کن.',
+      'بازوها ثابت بمانند. ساعدها را آرام بالا بیاور.']
+  },
+  deadBug: {
+    name:'دد باگ', en:'Dead Bug', sets:2, min:6, max:10, rest:60, perSide:true, body:true,
+    cues:['به پشت دراز بکش. دست‌ها رو به سقف و زانوها بالای لگن با زاویه ۹۰ درجه باشند.',
+      'با بازدم، یک دست و پای مخالف را آرام دور کن. رنگ‌های یکسان را در تصویر دنبال کن.',
+      'قبل از قوس گرفتن کمر برگرد. سپس سمت دیگر را انجام بده. هر جفت حرکت یک تکرار برای هر طرف است.']
+  },
+  rdl: {
+    name:'ددلیفت رومانیایی دمبل', en:'Dumbbell Romanian Deadlift', sets:3, min:8, max:10, rest:150, db:true,
+    cues:['سبک شروع کن. زانوها را کمی خم کن. دمبل‌ها جلوی ران و نزدیک بدن باشند.',
+      'باسن را عقب بده و شکل راحت ستون فقرات را ثابت نگه دار. با کشش پشت ران و قبل از تغییر فرم توقف کن.',
+      'پاها را به زمین فشار بده و با جلو آوردن لگن بایست. لازم نیست تا زمین پایین بروی یا به عقب خم شوی.']
+  },
+  pulldown: {
+    name:'لت از جلو', en:'Lat Pulldown', sets:3, min:8, max:12, rest:120, m2:'a8',
+    cues:['پد ران را تنظیم کن و میله را کمی بازتر از عرض شانه بگیر.',
+      'کمی به عقب متمایل شو و تنه را همان‌جا نگه دار. آرنج‌ها را رو به پایین و میله را به طرف بالای سینه بکش.',
+      'میله را از جلوی صورت آرام بالا ببر. برای رسیدن به سینه گردنت را جلو نبر.']
+  },
+  incline: {
+    name:'پرس بالاسینه دمبل', en:'Incline Dumbbell Press', sets:3, min:8, max:12, rest:120, db:true, m2:'a2',
+    cues:['شیب نیمکت را حدود ۳۰ درجه بگذار. کف پاها روی زمین و پشت روی پشتی بماند.',
+      'دمبل‌ها را کنار بالای سینه پایین بیاور. مچ‌ها بالای آرنج‌ها بمانند.',
+      'دمبل‌ها را به طرف سقف فشار بده و بدون برخورد به هم برگردان.']
+  },
+  bulgarian: {
+    name:'اسکوات بلغاری', en:'Bulgarian Split Squat', sets:2, min:8, max:12, rest:120, db:true, perSide:true, allowZero:true,
+    cues:['اول بدون وزنه و در صورت نیاز با گرفتن تکیه‌گاه تمرین کن. روی پای عقب را روی نیمکت کوتاه و ثابت بگذار.',
+      'کف پای جلو روی زمین بماند. زانوی عقب را پایین ببر و زانوی جلو را هم‌جهت با پنجه نگه دار.',
+      'با پای جلو بلند شو. با سمت ضعیف‌تر شروع کن و بعد از هر دو پا استراحت کن. وزنه صفر یعنی بدون دمبل.']
+  },
+  reverse: {
+    name:'فلای معکوس دستگاه', en:'Reverse Pec Deck', sets:2, min:12, max:20, rest:75, m2:'a3',
+    cues:['رو به پد بنشین. دستگیره‌ها را در ارتفاع شانه بگیر و آرنج‌ها را کمی خم کن.',
+      'سینه روی پد بماند. دست‌ها را به طرفین باز کن تا تقریباً هم‌راستای شانه شوند.',
+      'گردن را راحت نگه دار و دست‌ها را آرام به جلو برگردان.']
+  },
+  biceps: {
+    name:'جلو بازو دمبل', en:'Dumbbell Curl', sets:2, min:10, max:15, rest:75, db:true,
+    cues:['دمبل‌ها را کنار ران نگه دار. آرنج‌ها نزدیک پهلو باشند.',
+      'آرنج‌ها را خم کن و کف دست‌ها را به بالا بچرخان. تنه را تاب نده.',
+      'آرام تا باز شدن آرنج‌ها در دامنه راحت پایین بیاور.']
+  },
+  calf: {
+    name:'ساق ایستاده روی پله', en:'Standing Calf Raise', sets:3, min:10, max:15, rest:75, allowZero:true,
+    cues:['پنجه‌های هر دو پا را روی لبه یک پله ثابت بگذار. برای تعادل تکیه‌گاه بگیر.',
+      'با زانوهای تقریباً صاف روی پنجه‌ها بالا برو و یک لحظه مکث کن.',
+      'پاشنه‌ها را آرام تا کشش راحت پایین بیاور. بدون پرش برگرد. فقط وزن اضافه را ثبت کن.']
+  },
+  wall: {
+    name:'وال اسلاید', en:'Wall Slide', body:true,
+    cues:['پشت به دیوار بایست و پاها را کمی جلو بگذار. بازوها را کنار بدنت مثل حرف W نگه دار.',
+      'دست‌ها را تا جایی که بدون قوس دادن به کمر راحتی بالا ببر و برگردان. سر و شانه‌ها را به دیوار فشار نده.']
+  },
+  band: {
+    name:'باز کردن کش', en:'Band Pull-Apart', body:true,
+    cues:['یک کش سبک را با دو دست جلوی سینه بگیر. آرنج‌ها کمی خم و مچ‌ها صاف باشند.',
+      'دست‌ها را در ارتفاع سینه به طرفین باز کن و با کنترل به جلو برگردان. شانه‌ها را بالا نینداز.']
+  }
+};
 const plan = {
-  A: [
-    legPress, chestPress,
-    {id:'supportedRow', name:'زیربغل با تکیه‌گاه سینه', sets:4, reps:'۸–۱۲', rest:120},
-    {id:'curlSeated', name:'پشت پا نشسته', sets:3, reps:'۱۰–۱۲', rest:90, m2:'b2'},
-    {id:'lateral', name:'نشر جانب دمبل', sets:3, reps:'۱۲–۱۵', rest:75, m2:'a7'},
-    {id:'facePull', name:'فیس‌پول', sets:3, reps:'۱۵', rest:75, m2:'b10'},
-    pushdown,
-    {id:'deadBug', name:'دد باگ', sets:2, reps:'۱۰', rest:60, perSide:true}
-  ],
-  B: [
-    {id:'hack', name:'هاک اسکوات', sets:3, reps:'۸–۱۲', rest:120},
-    {id:'pulldown', name:'لت از جلو', sets:4, reps:'۸–۱۲', rest:120, m2:'a8'},
-    {id:'incline', name:'پرس بالاسینه دمبل', sets:3, reps:'۸–۱۲', rest:120, m2:'a2'},
-    {id:'thrust', name:'هیپ تراست', sets:3, reps:'۱۰–۱۲', rest:120, m2:'c1'},
-    {id:'reverse', name:'فلای معکوس دستگاه', sets:3, reps:'۱۲–۱۵', rest:75, m2:'a3'},
-    {id:'biceps', name:'جلو بازو دمبل', sets:3, reps:'۱۰–۱۲', rest:75},
-    {id:'calf', name:'ساق پا دستگاه', sets:3, reps:'۱۵', rest:75, m2:'b5'},
-    {id:'birdDog', name:'برد داگ', sets:2, reps:'۱۰', rest:60, perSide:true}
-  ],
-  C: [
-    legPress,
-    {id:'cableRow', name:'قایقی سیم‌کش', sets:4, reps:'۱۰–۱۲', rest:120},
-    {...chestPress, reps:'۱۰–۱۲'},
-    {id:'curlLying', name:'پشت پا خوابیده', sets:3, reps:'۱۲', rest:90},
-    {id:'cableLateral', name:'نشر جانب سیم‌کش', sets:3, reps:'۱۲–۱۵', rest:75},
-    {id:'hammer', name:'جلو بازو چکشی', sets:2, reps:'۱۲', rest:75},
-    pushdown,
-    {id:'sidePlank', name:'پلانک پهلو', sets:3, reps:'۲۰–۳۰', rest:60, perSide:true, timed:true}
-  ]
+  A: ['legPress','dbPress','machineRow','curlSeated','lateral','rope','deadBug'],
+  B: ['rdl','pulldown','incline','bulgarian','reverse','biceps','calf'],
+  C: ['machineRow','legPress','dbPress','curlSeated','pulldown','lateral','deadBug']
 };
 const effort = [
-  'وزنه‌ای انتخاب کن که ۳ تکرار دیگر بتوانی بزنی.',
-  'تکرارها را بیشتر کن و ۲ تکرار ذخیره نگه دار.',
-  'اگر آماده‌ای وزنه را بیشتر کن، با ۱ تا ۲ تکرار ذخیره.',
-  'اگر خسته‌ای از هر حرکت یک ست کمتر بزن.'
+  'سبک شروع کن. حدود ۳ تکرار دیگر در توانت بماند.',
+  'اگر فرم خوب بود، یک تکرار به یک ست اضافه کن. ۲ تکرار ذخیره نگه دار.',
+  'هدف هر حرکت را دنبال کن. ۱ تا ۲ تکرار در توانت بماند.',
+  'با ۲ تکرار ذخیره پیش برو. اگر هنوز خسته‌ای، از هر حرکت یک ست کم کن.'
 ];
 const $ = s => document.querySelector(s);
 const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -311,7 +429,7 @@ const number = (value,field) => {
 const dateLabel = time => new Date(time).toLocaleDateString('fa-IR',{day:'numeric',month:'long'});
 const days = Object.keys(plan);
 const slots = [1,2,3,4].flatMap(week => days.map(day => ({week,day})));
-const key = slot => `gym3|m|${slot.week}|${slot.day}`;
+const key = slot => `gym3v2|m|${slot.week}|${slot.day}`;
 const tick = '<svg aria-hidden="true"><use href="#tick"/></svg>';
 const box = `<span class="box">${tick}</span>`;
 
@@ -338,11 +456,14 @@ function load(slot) {
   const data = read(key(slot));
   const log = {warm:data.warm === true, cardio:data.cardio === true, finished:data.finished === true};
   if (Number.isFinite(data.date)) log.date = data.date;
-  for (const ex of plan[slot.day]) {
-    const row = data[ex.id];
-    log[ex.id] = {
-      sets:Array.from({length:ex.sets}, (_,i) => row?.sets?.[i] === true),
-      kg:number(row?.kg,'kg'), r:number(row?.r,'r')
+  for (const id of plan[slot.day]) {
+    const row = data[id];
+    const {sets} = moves[id];
+    log[id] = {
+      sets:Array.from({length:sets}, (_,i) => row?.sets?.[i] === true),
+      kg:Array.from({length:sets}, (_,i) => number(row?.kg?.[i],'kg')),
+      r:Array.from({length:sets}, (_,i) => number(row?.r?.[i],'r')),
+      rir:['0','1','2','3'].includes(row?.rir) ? row.rir : ''
     };
   }
   return log;
@@ -350,59 +471,111 @@ function load(slot) {
 function progress(day,log) {
   let total = 0, count = 0, done = 0;
   let started = log.warm || log.cardio;
-  for (const ex of plan[day]) {
-    const row = log[ex.id];
+  for (const id of plan[day]) {
+    const row = log[id];
     const n = row.sets.filter(Boolean).length;
-    total += ex.sets;
+    total += row.sets.length;
     count += n;
-    if (n === ex.sets) done++;
-    if (n || row.kg || row.r) started = true;
+    if (n === row.sets.length) done++;
+    if (n || row.kg.some(Boolean) || row.r.some(Boolean) || row.rir) started = true;
   }
   return {total,count,done,started,complete:count === total || log.finished};
 }
 
-const ui = read('gym3|ui');
+const ui = read('gym3v2|ui');
 let slot = slots.find(s => s.week === ui.week && s.day === ui.day) || slots[0];
 let log;
-function previous(ex) {
+function loadLabel(ex,kg) {
+  if (+kg === 0) return 'بدون وزنه';
+  return `${fa(kg)} کیلو${ex.db ? ' هر دست' : ''}`;
+}
+function recommendation(ex,row,previousSession = false) {
+  if (!row.sets.every(Boolean) || row.r.some(n => !+n) ||
+    (!ex.body && row.kg.some(w => !w || (!ex.allowZero && +w === 0)))) return '';
+  const reps = row.r.map(Number);
+  const kg = +row.kg[0];
+  const prefix = ex.body ? '' : loadLabel(ex,kg) + '، ';
+  if (!ex.body && row.kg.some(w => +w !== kg)) return 'وزنه‌ها متفاوت‌اند. یک وزنه راحت برای همه ست‌ها انتخاب کن.';
+  if (Math.min(...reps) < ex.min || row.rir === '0') {
+    return kg > 0 ? 'بیشتر استراحت کن. اگر باز سخت بود یک پله سبک‌تر برو.' : 'حرکت را ساده‌تر کن و قبل از افت فرم توقف کن.';
+  }
+  if (row.rir === '') return prefix + (previousSession ? 'فعلاً وزنه را ثابت نگه دار. این بار ذخیره را هم ثبت کن.' : 'ذخیره سخت‌ترین ست را هم ثبت کن.');
+  if (row.rir === '1') return prefix + 'همین تعداد را با ۲ تکرار ذخیره تکرار کن.';
+  if (reps.every(n => n >= ex.max)) {
+    if (ex.body) return 'همین تعداد را با مکث کوتاه در حالت باز انجام بده.';
+    return prefix + `اگر فرم خوب بود یک پله وزنه اضافه کن و از ${fa(ex.min)} تکرار شروع کن.`;
+  }
+  reps[reps.indexOf(Math.min(...reps))]++;
+  return prefix + `هدف ست‌ها به ترتیب ${fa(reps.map(n => Math.min(n,ex.max)).join('، '))}${ex.perSide ? ' برای هر طرف' : ''}`;
+}
+
+function previous(id) {
+  const ex = moves[id];
   for (let i=slots.indexOf(slot)-1; i>=0; i--) {
     const prev = slots[i];
-    const kg = number(read(key(prev))[ex.id]?.kg,'kg');
-    if (kg) return `دفعه قبل ${fa(kg)} کیلو`;
+    if (!plan[prev.day].includes(id)) continue;
+    const row = load(prev)[id];
+    if (!row.sets.some(Boolean)) continue;
+    const hint = recommendation(ex,row,true);
+    const detail = row.sets.map((checked,i) => {
+      if (!checked || !row.r[i]) return '–';
+      return (row.kg[i] ? fa(row.kg[i])+'×' : '')+fa(row.r[i]);
+    });
+    const numbers = detail.some(v => v !== '–') ? ` · <bdi dir="ltr">${detail.join(' / ')}</bdi>` : '';
+    const goal = hint || 'ثبت قبلی کامل نبود. از وزنه‌ای که با فرم خوب کنترل می‌کنی شروع کن.';
+    return `<p class="past">هفته ${fa(prev.week)} · جلسه <bdi>${prev.day}</bdi>${numbers}</p><p class="tip goal">${goal}</p>`;
   }
   if (ex.m2) {
     for (let w=4; w>0; w--) {
       const kg = number(read(`gym2|m|${w}|${ex.m2[0].toUpperCase()}|${ex.m2}`).kg,'kg');
-      if (kg) return `ماه دوم ${fa(kg)} کیلو`;
+      if (kg) return `<p class="past">ماه دوم، ${fa(kg)} کیلو · فقط با همان وسیله مقایسه کن.</p>`;
     }
   }
   return '';
 }
 
-function exercise(ex) {
-  const row = log[ex.id];
-  const rest = ex.rest === 120 ? '۲ دقیقه' : fa(ex.rest) + ' ثانیه';
-  const field = (name,label) => `<label><span>${label}</span>
-    <input data-field="${name}" inputmode="${name === 'kg' ? 'decimal' : 'numeric'}" autocomplete="off"
-      aria-label="${ex.name}، ${label} آخرین ست" value="${row[name]}" placeholder="–">
-    </label>`;
-  return `<article data-id="${ex.id}" aria-label="${ex.name}">
-    <div class="row">
-      <button class="check" data-all aria-label="همه ست‌های ${ex.name}">${box}${ex.name}</button>
-      <span class="target">${fa(ex.sets)} × ${ex.reps}</span>
-    </div>
-    <div class="row sub">
-      <span class="line"><svg aria-hidden="true"><use href="#clock"/></svg>استراحت ${rest}</span>
-      <small>${ex.perSide ? (ex.timed ? 'ثانیه برای هر طرف' : 'تکرار برای هر طرف') : previous(ex)}</small>
-    </div>
-    <div class="row tools">
-      <div class="sets">${row.sets.map((_,i) =>
-        `<button class="set" data-set="${i}" aria-label="${ex.name}، ست ${fa(i+1)}"></button>`).join('')}</div>
-      <div class="log">
-        ${ex.perSide ? '' : field('kg','کیلو')}
-        ${field('r',ex.timed ? 'ثانیه' : 'تکرار')}
+function exercise(id) {
+  const ex = moves[id], row = log[id];
+  const unit = ex.body ? '' : ex.db ? 'کیلو هر دست' : ex.allowZero ? 'کیلو اضافه' : 'کیلو';
+  const field = (name,i) => `<input data-field="${name}" data-index="${i}" inputmode="${name === 'kg' ? 'decimal' : 'numeric'}"
+    aria-label="${ex.name}، ست ${fa(i+1)}، ${name === 'kg' ? unit : 'تکرار'}" autocomplete="off"
+    value="${row[name][i]}" placeholder="–">`;
+  const setButton = i => `<button class="set" data-set="${i}" aria-label="${ex.name}، ست ${fa(i+1)}"></button>`;
+  return `<article data-id="${id}" aria-label="${ex.name}">
+    <div class="row heading">
+      <div>
+        <button class="check" data-all aria-label="همه ست‌های ${ex.name}">${box}${ex.name}</button>
+        <div class="line sub">
+          <span class="target">${fa(ex.sets)} × ${fa(ex.min)}–${fa(ex.max)}</span>
+          ${ex.perSide ? 'هر طرف' : ''}
+          <svg aria-hidden="true"><use href="#clock"/></svg>${fa(ex.rest)} ثانیه
+        </div>
       </div>
+      <button class="preview" data-demo="${id}" aria-label="نمایش حرکت ${ex.name}" aria-haspopup="dialog">
+        <img src="demos/${id}.webp" width="100" height="70" alt="">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
     </div>
+    ${previous(id)}
+    <div class="row tools">
+      <div class="sets">${row.sets.map((_,i) => setButton(i)).join('')}</div>
+      <button class="toggle line" aria-controls="log-${id}" aria-expanded="false">ثبت ست‌ها
+        <svg aria-hidden="true"><use href="#down"/></svg>
+      </button>
+    </div>
+    <div class="log" id="log-${id}" hidden>
+      <div class="entries ${ex.body ? 'bodyweight' : ''}">
+        <span>ست</span>${unit ? `<span>${unit}</span>` : ''}<span>تکرار${ex.perSide?' هر طرف':''}</span><span>انجام شد</span>
+        ${row.sets.map((_,i) => `<b>${fa(i+1)}</b>${ex.body ? '' : field('kg',i)}${field('r',i)}${setButton(i)}`).join('')}
+      </div>
+      <label class="row">ذخیره سخت‌ترین ست
+        <select data-field="rir">
+          ${['','0','1','2','3'].map(n=>`<option value="${n}" ${row.rir===n?'selected':''}>${n === '' ? 'انتخاب کن' : n === '3' ? '۳ یا بیشتر' : fa(n)+' تکرار'}</option>`).join('')}
+        </select>
+      </label>
+      <p class="note">ذخیره یعنی چند تکرار دیگر با فرم خوب در توانت بود.</p>
+    </div>
+    <p class="tip next" hidden></p>
   </article>`;
 }
 function refresh() {
@@ -412,19 +585,27 @@ function refresh() {
     btn.setAttribute('aria-pressed',log[btn.dataset.extra]);
   }
   for (const card of $('#list').children) {
-    const sets = log[card.dataset.id].sets;
-    const all = sets.every(Boolean);
+    const id = card.dataset.id, row = log[id];
+    const all = row.sets.every(Boolean);
     card.classList.toggle('done',all);
     card.querySelector('[data-all]').setAttribute('aria-pressed',all);
-    card.querySelectorAll('.set').forEach((btn,i) => {
-      btn.setAttribute('aria-pressed',sets[i]);
-      btn.innerHTML = sets[i] ? tick : fa(i+1);
-    });
+    for (const btn of card.querySelectorAll('.set')) {
+      const i = +btn.dataset.set;
+      if (btn.getAttribute('aria-pressed') === String(row.sets[i])) continue;
+      btn.setAttribute('aria-pressed',row.sets[i]);
+      btn.innerHTML = row.sets[i] ? tick : fa(i+1);
+    }
+    const next = card.querySelector('.next');
+    const hint = recommendation(moves[id],row);
+    next.hidden = !all;
+    next.textContent = hint ? (row.rir ? 'دفعه بعد · ' : '') + hint : 'برای هدف بعدی، اعداد هر ست را وارد کن.';
+    const currentGoal = card.querySelector('.goal');
+    if (currentGoal) currentGoal.hidden = all;
   }
   $('#status').innerHTML = `<span>هفته ${fa(week)} · جلسه <bdi>${day}</bdi></span>
     <b>${fa(p.done)} از ${fa(plan[day].length)} حرکت</b><span>${fa(p.count)} از ${fa(p.total)} ست</span>`;
-  $('#track').innerHTML = plan[day].map(ex =>
-    `<i style="--progress:${100*log[ex.id].sets.filter(Boolean).length/ex.sets}%"></i>`).join('');
+  $('#track').innerHTML = plan[day].map(id =>
+    `<i style="--progress:${100*log[id].sets.filter(Boolean).length/moves[id].sets}%"></i>`).join('');
   $('#sessionState').textContent = p.complete ? 'پایان تمرین · ' + dateLabel(log.date) :
     p.started ? 'در حال تمرین' : 'هنوز شروع نکردی';
   const finish = $('#finishBtn');
@@ -436,7 +617,7 @@ function select(next) {
   stopTimer();
   slot = next;
   log = load(slot);
-  save('gym3|ui',slot);
+  save('gym3v2|ui',slot);
   $('#week').value = slot.week;
   for (const btn of $('#days').children) btn.setAttribute('aria-pressed',btn.dataset.day === slot.day);
   $('#effort span').textContent = effort[slot.week-1];
@@ -495,10 +676,45 @@ for (const btn of document.querySelectorAll('[data-extra]')) {
     record();
   };
 }
+const demo = $('#demo'), video = $('#clip');
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-demo]');
+  if (!button) return;
+  const id = button.dataset.demo, ex = moves[id];
+  $('#demoHeading').textContent = ex.name;
+  $('#english').textContent = ex.en;
+  $('#instructions').innerHTML = ex.cues.map(cue => `<li>${cue}</li>`).join('');
+  $('#credit').hidden = !!ex.body;
+  $('#unavailable').hidden = true;
+  $('#slow').setAttribute('aria-pressed','false');
+  video.poster = `demos/${id}.webp`;
+  video.src = `demos/${id}.mp4`;
+  video.playbackRate = 1;
+  demo.showModal();
+  demo.scrollTop = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(()=>{});
+});
+$('#slow').onclick = () => {
+  video.playbackRate = video.playbackRate === 1 ? .65 : 1;
+  $('#slow').setAttribute('aria-pressed',video.playbackRate !== 1);
+};
+video.onerror = () => { $('#unavailable').hidden = false; };
+demo.onclose = () => {
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+};
 $('#list').onclick = event => {
   const btn = event.target.closest('button');
-  if (!btn) return;
-  const id = btn.closest('article').dataset.id;
+  if (!btn || btn.hasAttribute('data-demo')) return;
+  const card = btn.closest('article');
+  if (btn.classList.contains('toggle')) {
+    const panel = card.querySelector('.log');
+    panel.hidden = !panel.hidden;
+    btn.setAttribute('aria-expanded',!panel.hidden);
+    return;
+  }
+  const id = card.dataset.id;
   const sets = log[id].sets;
   log.finished = false;
   stopTimer();
@@ -507,20 +723,23 @@ $('#list').onclick = event => {
   } else {
     const i = +btn.dataset.set;
     sets[i] = !sets[i];
-    if (sets[i] && !sets.every(Boolean)) startTimer(plan[slot.day].find(ex => ex.id === id).rest);
+    if (sets[i] && !sets.every(Boolean)) startTimer(moves[id].rest);
   }
   record();
 };
 $('#list').oninput = event => {
   const input = event.target;
-  const field = input.dataset.field;
+  const {field,index} = input.dataset;
   const row = log[input.closest('article').dataset.id];
-  const value = number(input.value,field);
-  if (!value && input.value) {
-    input.value = row[field];
-    return;
+  if (field === 'rir') row.rir = input.value;
+  else {
+    const value = number(input.value,field);
+    if (!value && input.value) {
+      input.value = row[field][index];
+      return;
+    }
+    row[field][index] = value;
   }
-  row[field] = value;
   record();
 };
 $('#finishBtn').onclick = () => {

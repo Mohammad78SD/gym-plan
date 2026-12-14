@@ -6,15 +6,34 @@ A mobile workout tracker in Persian (RTL) for a 4-week, 3-day full-body program.
 
 ## Pages
 
-- **Month 3 (`index.html`, `month3.html`)** — Select a week and session A, B or C. Tap a set number to check it and start resting, or tap the exercise name to check all sets. Tap again to undo. Log the last set's weight and reps or seconds. Warm-up and cardio have separate checks.
+- **Month 3 (`index.html`, `month3.html`)** — Select a week and session A, B or C. Tap the exercise image to play a looping demonstration with Persian cues and optional slow motion. Tap a set number to check it and start resting, or tap the exercise name to check all sets. Tap again to undo. Warm-up and cardio have separate checks.
+- **[First Month 3 plan](https://mohammad78sd.github.io/gym-plan/month3-v1.html)** — The previous routine and its last-set logs remain available from **سابقه**.
 - **Month 2 (`month2.html`):** Mohammad's month 2 workout tracker with weight & rep logging, progressive overload hints based on month 1 logs, and exercise swaps alongside Mahdi.
 - **Month 1 (`month1.html`):** The original 4-week full-body tracker for Mohammad & Mahdi with rest timer, animations, and Gist sync.
+
+## Four weeks of full-body training
+
+Train on three nonconsecutive days. Warm up with five minutes of easy walking and one or two lighter rehearsal sets before the first lower-body and upper-body exercises. Tap the warm-up details for two optional shoulder drills. Finish with 15–20 minutes of moderate cardio.
+
+| Session | Exercises in order | Work sets |
+| --- | --- | --- |
+| A | Leg press, flat dumbbell press, supported row, seated leg curl, lateral raise, rope pushdown, dead bug | 18 |
+| B | Dumbbell Romanian deadlift, lat pulldown, incline dumbbell press, Bulgarian split squat, reverse pec deck, dumbbell curl, standing calf raise | 18 |
+| C | Supported row, leg press, flat dumbbell press, seated leg curl, lat pulldown, lateral raise, dead bug | 19 |
+
+Open **ثبت ست‌ها**. Enter each set's weight and reps, then select how many good repetitions you could still have done on the hardest set. Record dumbbells per hand and unilateral exercises per side. Start split squats with support and no added load if needed.
+
+Start week one with about three reps in reserve. Aim for one or two in weeks two through four. At the same weight, add one rep to a lower-rep set when you have two good reps left. For example, 10/10/9 becomes 10/10/10. Increase by the smallest available step when all sets reach the top of the range with good form and at least two reps left. Start again at the bottom of the range. If tired in week four, skip one set per exercise and finish the session manually.
+
+These targets are programming choices. [ACSM's 2026 review](https://doi.org/10.1249/MSS.0000000000003897) and the [2023 network meta-analysis](https://doi.org/10.1136/bjsports-2023-106807) support progressive, multiple-set training. [Plotkin and colleagues](https://doi.org/10.7717/peerj.14142) tested rep and load progression. The choice of seated leg curls draws on a [12-week trial](https://doi.org/10.1249/MSS.0000000000002523). A [2025 review](https://doi.org/10.1136/bmjsem-2024-002363) supports resistance training during dietary weight loss to help preserve lean mass. The routine adapts ideas from the [StrengthLog beginner machine program](https://www.strengthlog.com/beginner-machine-program/) and [Fitness Wiki beginner routine](https://thefitness.wiki/routines/r-fitness-basic-beginner-routine/).
+
+The [movement library](demos/README.md) lists the source recordings, adaptations and licenses. The tracker loads a clip only when its demo opens.
 
 ## Workout history (Month 3)
 
 Open **سابقه** to review any of the 12 sessions. Each entry shows its first training date and set count once started. Checking every strength set completes the session automatically. Use **پایان جلسه** to finish early and leave skipped sets unchecked. Use **ادامه تمرین** to reopen it.
 
-The default page and `month3.html` share the same history on GitHub Pages. Keep both files identical when publishing changes. Month 3 reads previous weights for matching exercises without changing older logs.
+The default page and `month3.html` share the same history on GitHub Pages. Keep both files identical when publishing changes. The revised routine uses `gym3v2|` storage keys so the previous `gym3|` entries stay with the exercises they describe. The tracker reads Month 2 weights for selected matching lifts without changing them.
 
 ## Features (Month 1)
 
