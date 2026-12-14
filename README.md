@@ -13,15 +13,17 @@ A mobile workout tracker in Persian (RTL) for a 4-week, 3-day full-body program.
 
 ## Four weeks of full-body training
 
-Train on three nonconsecutive days. Warm up with five minutes of easy walking and one or two lighter rehearsal sets before the first lower-body and upper-body exercises. Tap the warm-up details for two optional shoulder drills. Finish with 15–20 minutes of moderate cardio.
+Train on three nonconsecutive days. Each session has **10 strength exercises**, plus a separate warm-up and cardio. Warm up with five minutes of easy walking and one or two lighter rehearsal sets before the first lower-body and upper-body exercises. Tap the warm-up details for two optional shoulder drills. Finish with 15–20 minutes of moderate cardio.
 
 | Session | Exercises in order | Work sets |
 | --- | --- | --- |
-| A | Leg press, flat dumbbell press, supported row, seated leg curl, lateral raise, rope pushdown, dead bug | 18 |
-| B | Dumbbell Romanian deadlift, lat pulldown, incline dumbbell press, Bulgarian split squat, reverse pec deck, dumbbell curl, standing calf raise | 18 |
-| C | Supported row, leg press, flat dumbbell press, seated leg curl, lat pulldown, lateral raise, dead bug | 19 |
+| A | Leg press, flat dumbbell press, supported row, seated leg curl, standing calf raise, lateral raise, hammer curl, face pull, rope pushdown, dead bug | 23 |
+| B | Dumbbell Romanian deadlift, lat pulldown, incline dumbbell press, Bulgarian split squat, seated hip abduction, reverse pec deck, dumbbell curl, rope pushdown, standing calf raise, side plank | 23 |
+| C | Supported row, leg press, flat dumbbell press, barbell hip thrust, lat pulldown, seated machine shoulder press, seated leg curl, lateral raise, farmer’s carry, dead bug | 24 |
 
 Open **ثبت ست‌ها**. Enter each set's weight and reps, then select how many good repetitions you could still have done on the hardest set. Record dumbbells per hand and unilateral exercises per side. Start split squats with support and no added load if needed.
+
+For side planks and farmer’s carries, log seconds. Use the shorter side for planks. Add five seconds to the shorter set when technique stays steady. Aim for two 30-second holds per side. Once both carries reach 40 seconds, increase each dumbbell by the smallest step and return to 20 seconds.
 
 Start week one with about three reps in reserve. Aim for one or two in weeks two through four. At the same weight, add one rep to a lower-rep set when you have two good reps left. For example, 10/10/9 becomes 10/10/10. Increase by the smallest available step when all sets reach the top of the range with good form and at least two reps left. Start again at the bottom of the range. If tired in week four, skip one set per exercise and finish the session manually.
 
@@ -34,6 +36,8 @@ The [movement library](demos/README.md) lists the source recordings, adaptations
 Open **سابقه** to review any of the 12 sessions. Each entry shows its first training date and set count once started. Checking every strength set completes the session automatically. Use **پایان جلسه** to finish early and leave skipped sets unchecked. Use **ادامه تمرین** to reopen it.
 
 The default page and `month3.html` share the same history on GitHub Pages. Keep both files identical when publishing changes. The revised routine uses `gym3v2|` storage keys so the previous `gym3|` entries stay with the exercises they describe. The tracker reads Month 2 weights for selected matching lifts without changing them.
+
+The ten-exercise update keeps the same per-set logs. Completed seven-exercise sessions stay marked as finished, and previously logged third sets on leg curls and calf raises remain visible.
 
 ## Features (Month 1)
 

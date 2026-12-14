@@ -1,6 +1,6 @@
 # Movement demonstrations
 
-The 13 video excerpts below are adapted from [wger](https://wger.de/) recordings by **Goulart**, listed under CC BY-SA 4.0 in the [wger video catalog](https://wger.de/api/v2/video/). Each adapted clip and its corresponding WebP thumbnail are distributed under [Creative Commons Attribution–ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The recordings have been trimmed to one repetition, reframed, muted, resized, encoded for looping playback and, where helpful, slowed down. Previews are stills from the excerpts. No endorsement is implied.
+The 17 video excerpts below are adapted from [wger](https://wger.de/) recordings by **Goulart**, listed under CC BY-SA 4.0 in the [wger video catalog](https://wger.de/api/v2/video/). Each adapted clip and its corresponding WebP thumbnail are distributed under [Creative Commons Attribution–ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The recordings have been trimmed to one repetition, reframed, muted, resized, encoded for looping playback and, where helpful, slowed down. Previews are stills from the excerpts. No endorsement is implied.
 
 | File stem | Original recording | Source interval in seconds |
 | --- | --- | --- |
@@ -17,5 +17,9 @@ The 13 video excerpts below are adapted from [wger](https://wger.de/) recordings
 | reverse | [Pec deck rear delt fly](https://wger.de/media/exercise-video/1775/4e40061f-6f69-4ba0-9938-af7081180401.mp4) | 3.83–6.13 |
 | biceps | [Biceps Curls With Dumbbell](https://wger.de/media/exercise-video/92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4) | 3.37–5.38 |
 | calf | [Standing Calf Raises](https://wger.de/media/exercise-video/622/1eb8afcb-4c81-49d1-87be-bccec261473e.mp4) | 0.36–2.77 |
+| hammer | [Hammer Curls](https://wger.de/media/exercise-video/272/90caa959-13da-4620-94cb-d99212158bb8.mp4) | 2.67–4.65 |
+| press | [Shoulder Press, on Machine](https://wger.de/media/exercise-video/543/e21ae756-5ae8-4616-95d5-5f084b335db1.mp4) | 1.94–3.86 |
+| abduction | [Machine Hip Abduction](https://wger.de/media/exercise-video/1748/56056cd6-fa65-4e96-83c3-25410d71cd47.mp4) | 5.52–7.94 |
+| thrust | [Hip Thrust](https://wger.de/media/exercise-video/294/c6cf78b8-25b8-4afe-854b-6d29af10fcc9.mp4) | 2.78–5.97 |
 
-The other three clips and thumbnails (deadBug, wall and band) are original 3D demonstrations created for this plan. The matching colors on the dead bug show the opposite arm and leg working together.
+The other six clips and thumbnails (deadBug, wall, band, sidePlank, facePull and carry) are original 3D demonstrations created for this plan. The matching colors on the dead bug show the opposite arm and leg working together. The camera moves around the side plank to show a static hold.
